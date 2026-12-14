@@ -3,8 +3,8 @@ import { Code2, Database, Globe, Layers, Server, Sparkles } from "lucide-react";
 export const skills = [
   { title: "Programming", items: ["Python", "JavaScript (ES6+)"], icon: Code2 },
   { title: "Frontend", items: ["HTML5", "CSS3", "React.js", "React Router"], icon: Globe },
-  { title: "Backend", items: ["Django", "Node.js", "Express.js"], icon: Server },
-  { title: "Database", items: ["SQL", "SQLite", "PostgreSQL"], icon: Database },
+  { title: "Backend", items: ["Django"], icon: Server },
+  { title: "Database", items: ["SQL", "SQLite"], icon: Database },
   { title: "APIs & Concepts", items: ["REST APIs", "API Integration", "JWT Authentication", "Protected Routes"], icon: Layers },
   { title: "Tools & Other", items: ["Git", "GitHub", "VS Code", "AI/ML Concepts", "Generative AI"], icon: Sparkles },
 ];
