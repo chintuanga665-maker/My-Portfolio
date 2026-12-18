@@ -10,15 +10,21 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="section-wrap section-block" id="services">
-      <SectionHeading eyebrow="03 / WHAT I DO" title={<>Turning ideas into <span className="gradient-text">web experiences.</span></>} text="Areas I enjoy working in and developing further." />
-      <div className="services-grid">
-        {services.map(({ icon: Icon, title, text }, index) => (
-          <article className="service-card glass-card" key={title}>
-            <div className="service-top"><span>0{index + 1}</span><Icon size={22} /></div>
-            <h3>{title}</h3><p>{text}</p>
-          </article>
-        ))}
+    <section className="section section-alt" id="services">
+      <div className="container">
+        <SectionHeading
+          title="My Services"
+          text="Areas I enjoy working in and developing further."
+        />
+        <div className="services-grid">
+          {services.map(({ icon: Icon, title, text }) => (
+            <article className="service-card" key={title}>
+              <Icon size={30} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

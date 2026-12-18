@@ -1,5 +1,10 @@
 export default function Footer() {
   return (
-      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">S</span><span>Srinivas<span className="brand-dot">.</span></span></a><a href="#home" className="back-top">Back to top ↑</a></footer>
+    <footer className="footer">
+      <div className="container">
+        <a className="footer-brand" href="#hero">Srinivas Anga</a>
+        <a href="#hero" className="back-top">Back to top ↑</a>
+      </div>
+    </footer>
   );
 }

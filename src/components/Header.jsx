@@ -1,20 +1,76 @@
-import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme ? savedTheme === "dark" : true;
+  });
+
   const closeMenu = () => setMenuOpen(false);
-  const nav = [["About", "#about"], ["Skills", "#skills"], ["Services", "#services"], ["Projects", "#projects"], ["Education", "#education"], ["Contact", "#contact"]];
+  const nav = [
+    ["About", "about"],
+    ["Skills", "skills"],
+    ["Work", "work"],
+    ["Services", "services"],
+    ["Education", "education"],
+    ["Contact", "contact"],
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    themeColor?.setAttribute("content", isDarkMode ? "#111827" : "#ffffff");
+  }, [isDarkMode]);
+
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    closeMenu();
+  };
 
   return (
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">S</span><span>Srinivas<span className="brand-dot">.</span></span></a>
-        <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-cta" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
-        </nav>
-      </header>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="header-inner">
+        <button className="brand" onClick={() => scrollToSection("hero")} aria-label="Go to home">
+          S
+        </button>
 
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {nav.map(([label, sectionId]) => (
+            <button key={label} onClick={() => scrollToSection(sectionId)}>{label}</button>
+          ))}
+          <button className="theme-toggle" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Toggle theme">
+            {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+        </nav>
+
+        <div className="mobile-actions">
+          <button className="theme-toggle" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Toggle theme">
+            {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {nav.map(([label, sectionId]) => (
+            <button key={label} onClick={() => scrollToSection(sectionId)}>{label}</button>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

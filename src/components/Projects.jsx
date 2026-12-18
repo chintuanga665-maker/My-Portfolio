@@ -1,20 +1,62 @@
+import { useState } from "react";
 import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { projects } from "../data/portfolioData";
 
 export default function Projects() {
-  return (
-        <section className="section-wrap section-block" id="projects">
-          <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Projects I've <span className="gradient-text">built.</span></>} text="A selection of applications that demonstrate my frontend and full-stack development skills." />
-          <div className="projects-list">
-            {projects.map(project => <article className="project-card glass-card" key={project.number}>
-              <div className="project-number">{project.number}</div>
-              <div className="project-content"><span className="project-type">{project.type}</span><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div><div className="project-links"><a href={project.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={14} /></a>{project.demo && <a href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Live demo</a>}</div></div>
-              <div className="project-art"><img src={project.image} alt={project.name} border="0" /></div>
-            </article>)}
-          </div>
-          <p className="project-note">Project links currently point to my GitHub profile. Replace them with each repository's direct URL and add your deployed demo URLs when available.</p>
-        </section>
+  const [filter, setFilter] = useState("All");
+  const filters = ["All", "Full-stack", "React"];
+  const visibleProjects = filter === "All"
+    ? projects
+    : projects.filter(project => project.category === filter);
 
+  return (
+    <section className="section" id="work">
+      <div className="container">
+        <div className="projects-heading">
+          <SectionHeading
+            title="Selected Work"
+            text="A selection of applications that demonstrate my frontend and full-stack development skills."
+          />
+          <div className="project-filters">
+            {filters.map(item => (
+              <button
+                key={item}
+                className={filter === item ? "active" : ""}
+                onClick={() => setFilter(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="projects-grid">
+          {visibleProjects.map(project => (
+            <article className="project-card" key={project.number}>
+              <a
+                className="project-image"
+                href={project.demo || project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${project.name}`}
+              >
+                <img src={project.image} alt={project.name} />
+                <span><ArrowUpRight size={28} /></span>
+              </a>
+              <div className="project-content">
+                <span className="project-type">{project.type}</span>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="project-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
+                <div className="project-links">
+                  <a href={project.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Live demo</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
